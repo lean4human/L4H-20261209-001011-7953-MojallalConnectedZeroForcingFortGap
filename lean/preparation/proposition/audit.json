@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton graph is allowed. Every finite graph can be relabeled onto Fin n.",
+      "clause": "connected-graph-domain",
+      "conclusion": "The same witness is used for the equality hypothesis and the gap.",
+      "definitions": "Fintype gives finitely many vertices. SimpleGraph gives a symmetric, irreflexive edge relation. Connected requires a nonempty vertex type with all vertices mutually reachable.",
+      "dependencies": "Uses the frozen target and Mathlib. Mojallal specifies the finite simple undirected domain in §2 and requires connectedness in §6, Question 6.2.",
+      "hypotheses": "The witness graph is finite, simple, undirected and connected.",
+      "nonvacuity": "The one-vertex graph is connected. The proof also constructs connected graphs with arbitrarily many vertices.",
+      "quantifiers": "For each real threshold the graph and finite vertex type may depend on that threshold.",
+      "scope_and_credit": "Mojallal specifies the finite simple undirected domain in §2 and requires connectedness in §6, Question 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices with zero neighbors in F satisfy the test vacuously. The empty fort is excluded.",
+      "clause": "forts",
+      "conclusion": "The Lean predicate selects exactly the forts of G.",
+      "definitions": "The existence of a distinct second neighbor, whenever a first exists, is equivalent to the forbidden count of one.",
+      "dependencies": "Uses the frozen target and Mathlib. The predicate is the fort definition in §1 and is used in §2 of arXiv:2612.08785v1.",
+      "hypotheses": "Only vertices outside the nonempty set are tested.",
+      "nonvacuity": "The full vertex set of a nonempty graph is a fort.",
+      "quantifiers": "For each vertex outside the given nonempty set, every adjacent vertex in the set has a distinct companion there.",
+      "scope_and_credit": "The predicate is the fort definition in §1 and is used in §2 of arXiv:2612.08785v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton graph the only fort is the full vertex set and its minimum transversal has cardinality one.",
+      "clause": "zero-forcing",
+      "conclusion": "The minimum equals Z(G) by the fort-transversal characterization.",
+      "definitions": "The infimum of these natural cardinalities is their minimum since the set of feasible costs is nonempty.",
+      "dependencies": "Uses the frozen target and Mathlib. Mojallal states the transversal characterization in §1 and gives its argument in §2.",
+      "hypotheses": "The graph is finite, so the full vertex set is an available finite transversal.",
+      "nonvacuity": "Every fort is nonempty, so the full vertex set intersects every fort.",
+      "quantifiers": "The infimum ranges over cardinalities of sets B having a witness of intersection for every fort.",
+      "scope_and_credit": "Mojallal states the transversal characterization in §1 and gives its argument in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family supplies k = 0. A nonempty graph also admits a family with a single fort.",
+      "clause": "fort-packing",
+      "conclusion": "The nonempty bounded set of eligible natural cardinalities has an attained supremum, equal to the fort number.",
+      "definitions": "Pairwise disjoint nonempty sets are automatically distinct. On a finite graph their sizes bound k by the number of vertices.",
+      "dependencies": "Uses the frozen target and Mathlib. The definition is in §1 of Mojallal v1 and is attributed there to Cameron, Hogben, Kenter, Mojallal and Schuerger.",
+      "hypotheses": "Every family member satisfies the fort predicate.",
+      "nonvacuity": "The whole vertex set is a fort and yields a family of size one on a connected graph.",
+      "quantifiers": "The supremum ranges over k admitting k fort sets with disjointness at every pair of distinct indices.",
+      "scope_and_credit": "The definition is in §1 of Mojallal v1 and is attributed there to Cameron, Hogben, Kenter, Mojallal and Schuerger.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton graph the unique fort constraint is weight at least one.",
+      "clause": "fractional-cover",
+      "conclusion": "The infimum is the value of primal LP (2.1). A feasible sublevel at the all-ones cost is nonempty, closed and bounded in the finite-dimensional coordinate space, so the continuous cost attains a minimum.",
+      "definitions": "The objective sums weights over the same finite type V. The feasible costs have a lower bound of zero and a minimum.",
+      "dependencies": "Uses the frozen target and Mathlib. §2, equation (2.1), writes the LP using all forts, with the fractional invariant attributed to Cameron et al.",
+      "hypotheses": "All coordinates are nonnegative and each fort receives total weight at least one.",
+      "nonvacuity": "All-ones weights are feasible because forts have at least one vertex.",
+      "quantifiers": "The real vertex weights are chosen jointly and meet a cost constraint on every fort.",
+      "scope_and_credit": "§2, equation (2.1), writes the LP using all forts, with the fractional invariant attributed to Cameron et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single connected gap-one example witnesses bounds below one. Unboundedness requires a family with increasing gaps.",
+      "clause": "unbounded-gap-at-equality",
+      "conclusion": "The strict real comparison for every bound expresses unboundedness above. The target is the affirmative proposition asked by Question 6.2.",
+      "definitions": "Both natural invariants are cast to real numbers before subtraction. Equality uses the real cast of Z(G).",
+      "dependencies": "Uses the frozen target and Mathlib. Seyed Ahmad Mojallal posed Question 6.2 in arXiv:2612.08785v1, §6, p. 17. Theorem 5.2 uses disjoint unions.",
+      "hypotheses": "The eligible graph must satisfy exact equality of its fractional and integral zero forcing numbers.",
+      "nonvacuity": "Corollary 4.6 witnesses the equality and a positive gap in a connected graph. The independently checked proof supplies the full unbounded family.",
+      "quantifiers": "All real thresholds precede the graph existential. Connectedness, equality and the strict comparison hold for the same graph.",
+      "scope_and_credit": "Seyed Ahmad Mojallal posed Question 6.2 in arXiv:2612.08785v1, §6, p. 17. Theorem 5.2 uses disjoint unions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "090322b2876e2bf4dbe89ca74ed8cbb3fa3e4edec305be99fa8934f640698f10",
+  "repository": "lean4human/L4H-20261209-001011-7953-MojallalConnectedZeroForcingFortGap",
+  "reviewer_operation": "site-review-tzeQOlgyJc4IFIph203kkdTI1KCvjqjv1tQq6QyYah4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchors cover the full frozen proposition. The connected finite simple graph domain and all three invariants match arXiv:2612.08785v1, §§1–2 and Question 6.2 on p. 17. The condition on each outside vertex expresses precisely the forbidden fort-neighbor count of one. Finite vertex sets make the integer infimum and supremum actual optima. All-ones weights are feasible for (2.1) and the feasible cost sublevel at that objective is compact, giving attainment of the real infimum. The strict bound on the real-cast difference is imposed on the same graph as exact fractional equality. Theorem 5.2 uses disconnected examples for unboundedness and Corollary 4.6 gives a fixed gap one in a connected graph. The original question is attributed to Seyed Ahmad Mojallal and remains registered as a question in the cited source.",
+  "source_digest": "13aeb9bc37f643429e3d2fd6fb7fc58a5963491f241b515586a82895ac085add",
+  "target_id": "proposition"
+}
