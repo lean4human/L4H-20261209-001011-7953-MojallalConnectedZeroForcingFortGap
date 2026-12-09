@@ -24,6 +24,30 @@
           "value": "等式 $Z^*(G)=Z(G)$ 表明堡垒横截问题的分数松弛取到整数最优值。本题考察在这一等式成立的连通图中，堡垒数 $\\mathrm{ft}(G)$ 能否比 $Z(G)$ 小任意多。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness requires nonempty vertex types, and the empty graph could never witness a nonnegative threshold. Singleton graphs are permitted.",
+        "correspondence": {
+          "conclusion": "The zero forcing number minus the fort number exceeds every prescribed real bound on some eligible graph.",
+          "correspondence": "The frozen statements in both languages and the Lean definition agree on the graph domain, exact fractional equality, the two invariants in the difference, and the quantifier order.",
+          "definitions": "The Lean fort predicate encodes the forbidden count of one. The natural infimum and supremum give the transversal and packing optima. The real infimum gives the all-fort LP (2.1), whose optimum is attained on a compact sublevel.",
+          "hypotheses": "The same graph is finite, simple, undirected and connected and satisfies Z*(G) = Z(G).",
+          "reviewer": "site-review-tzeQOlgyJc4IFIph203kkdTI1KCvjqjv1tQq6QyYah4",
+          "scope": "This is the full Question 6.2. Question 6.1 concerns maximum nullity. Question 6.3 asks for a multiplicative lower bound on the fort number, and the Cameron et al. predecessor concerns equality of the parameters on all graphs.",
+          "source_statement": "Seyed Ahmad Mojallal, arXiv:2612.08785v1, §6, printed and PDF p. 17, Question 6.2."
+        },
+        "dependencies": "The target and checked affirmative proof import only Mathlib and, for the proof, the exact frozen Target. The fixed TrureTuring bounded-degree endpoint is about Question 6.1.",
+        "domains": "The graph has a finite vertex type with no restriction on its order or degree. The bound and the fractional weights are real. The integral parameters count finite sets and are cast before subtraction.",
+        "evidence": {
+          "audit_sha256": "e01341e236d09d12be321de349ccf9f139ef907a16c728aa647cc61ddeeb8789",
+          "owner_pull_request": 1,
+          "proposal_sha256": "090322b2876e2bf4dbe89ca74ed8cbb3fa3e4edec305be99fa8934f640698f10"
+        },
+        "nonvacuity": "Corollary 4.6 gives a connected graph G₂,₂ with ft = 1 and Z* = Z = 2. The submitted local construction uses n copies, a common connector and two attached leaves.",
+        "preparer": "site-publication-406e10cea7ac51e4e450abd2addfc06ce432923d",
+        "reviewer": "site-review-tzeQOlgyJc4IFIph203kkdTI1KCvjqjv1tQq6QyYah4",
+        "source_sha256": "13aeb9bc37f643429e3d2fd6fb7fc58a5963491f241b515586a82895ac085add",
+        "target_digest": "3d2d0af8aba24770239f541f160d31c8522b03a49c5017974796e4101810160c"
+      },
       "source": {
         "authors": [
           "Seyed Ahmad Mojallal"
@@ -34,7 +58,7 @@
         "revision": "406e10cea7ac51e4e450abd2addfc06ce432923d",
         "sha256": "13aeb9bc37f643429e3d2fd6fb7fc58a5963491f241b515586a82895ac085add"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3d2d0af8aba24770239f541f160d31c8522b03a49c5017974796e4101810160c"
     }
   }

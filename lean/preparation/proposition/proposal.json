@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite connected simple graph $G$",
+      "id": "connected-graph-domain",
+      "lean_fragment": "∃ (V : Type) (finiteV : Fintype V) (G : SimpleGraph V),\n    G.Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fort is a nonempty vertex set $F$ such that every vertex outside $F$ has a number of neighbors in $F$ different from one.",
+      "id": "forts",
+      "lean_fragment": "F.Nonempty ∧ ∀ v, v ∉ F → ∀ u ∈ F, G.Adj v u →\n    ∃ w ∈ F, G.Adj v w ∧ w ≠ u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The zero forcing number $Z(G)$ is the minimum size of a vertex set meeting every fort.",
+      "id": "zero-forcing",
+      "lean_fragment": "sInf {k | ∃ B : Finset V, B.card = k ∧\n    ∀ F, mojallal62Fort G F → ∃ v ∈ F, v ∈ B}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fort number $\\mathrm{ft}(G)$ is the maximum size of a pairwise disjoint family of forts.",
+      "id": "fort-packing",
+      "lean_fragment": "sSup {k | ∃ F : Fin k → Finset V, (∀ i, mojallal62Fort G (F i)) ∧\n    Pairwise (fun i j => Disjoint (F i) (F j))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fractional zero forcing number $Z^*(G)$ is the minimum total weight $\\sum_{v\\in V(G)} w_v$ over nonnegative weights with $\\sum_{v\\in F} w_v\\ge 1$ for every fort $F$.",
+      "id": "fractional-cover",
+      "lean_fragment": "sInf {t | ∃ w : V → ℝ, (∀ v, 0 ≤ w v) ∧\n    (∀ F, mojallal62Fort G F → 1 ≤ ∑ v ∈ F, w v) ∧ t = ∑ v, w v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every real $L$, does there exist such a graph $G$ with $Z^*(G)=Z(G)$ and $L<Z(G)-\\mathrm{ft}(G)$?",
+      "id": "unbounded-gap-at-equality",
+      "lean_fragment": "∀ L : ℝ, ∃ (V : Type) (finiteV : Fintype V) (G : SimpleGraph V),\n    G.Connected ∧\n    @mojallal62Fractional V finiteV G = (mojallal62ZeroForcing G : ℝ) ∧\n    L < (mojallal62ZeroForcing G : ℝ) - (mojallal62FortNumber G : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-406e10cea7ac51e4e450abd2addfc06ce432923d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for one finite connected graph with exact fractional relaxation and a gap exceeding each prescribed real bound.",
+      "credit": "Seyed Ahmad Mojallal posed Question 6.2 in arXiv:2612.08785v1, §6, p. 17, dated 5 December 2026. Corollary 4.6 gives the connected gap-one seed and Theorem 5.2 gives unbounded gaps via disjoint unions. Cameron, Hogben, Kenter, Mojallal and Schuerger introduced the fort and fractional zero forcing numbers and posed the preceding equality question in arXiv:2310.17904v3, Question 4.17.",
+      "motivation": "The fractional fort-transversal relaxation can be exact even when the largest disjoint fort packing is smaller than the integral optimum. The question asks how large this gap can be under connectivity.",
+      "statement": "For a finite connected simple graph $G$, let $Z(G)$ be its zero forcing number, $\\mathrm{ft}(G)$ its fort number, and $Z^*(G)$ its fractional zero forcing number. Is the gap $Z(G)-\\mathrm{ft}(G)$ unbounded among such graphs with $Z^*(G)=Z(G)$?\n\nEquivalently, for every real $L$, does there exist such a graph $G$ with $Z^*(G)=Z(G)$ and $L<Z(G)-\\mathrm{ft}(G)$?",
+      "title": "Mojallal Question 6.2 on the unbounded zero forcing and fort number gap"
+    },
+    "zh": {
+      "contribution": "冻结命题要求对每个实数界构造一张有限连通简单图，使分数零强迫数等于零强迫数，且零强迫数与堡垒数之差严格超过该界。",
+      "credit": "Seyed Ahmad Mojallal 于 2026 年 12 月 5 日的 arXiv:2612.08785v1 第 6 节第 17 页提出问题 6.2。推论 4.6 给出连通且差为一的例子，定理 5.2 以不交并取得无界差。Cameron、Hogben、Kenter、Mojallal 和 Schuerger 引入堡垒数及分数零强迫数，并在 arXiv:2310.17904v3 问题 4.17 提出相关等价性问题。",
+      "motivation": "分数堡垒横截问题即使取得整数最优值，最大不交堡垒族仍可能更小。本题考察这一差值在连通图中的大小。",
+      "statement": "对有限连通简单图 $G$，记 $Z(G)$ 为零强迫数，$\\mathrm{ft}(G)$ 为堡垒数，$Z^*(G)$ 为分数零强迫数。在满足 $Z^*(G)=Z(G)$ 的这类图中，$Z(G)-\\mathrm{ft}(G)$ 是否无界？\n\n等价地，对每个实数 $L$，是否存在这样的图 $G$，使得 $Z^*(G)=Z(G)$ 且 $L<Z(G)-\\mathrm{ft}(G)$？",
+      "title": "Mojallal 问题 6.2：连通图的零强迫数与堡垒数之差是否无界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-001011-7953-MojallalConnectedZeroForcingFortGap",
+  "review_scope": {
+    "boundary_cases": "Connectedness requires nonempty vertex types, and the empty graph could never witness a nonnegative threshold. Singleton graphs are permitted.",
+    "correspondence": {
+      "conclusion": "The zero forcing number minus the fort number exceeds every prescribed real bound on some eligible graph.",
+      "correspondence": "The frozen statements in both languages and the Lean definition agree on the graph domain, exact fractional equality, the two invariants in the difference, and the quantifier order.",
+      "definitions": "The Lean fort predicate encodes the forbidden count of one. The natural infimum and supremum give the transversal and packing optima. The real infimum gives the all-fort LP (2.1), whose optimum is attained on a compact sublevel.",
+      "hypotheses": "The same graph is finite, simple, undirected and connected and satisfies Z*(G) = Z(G).",
+      "reviewer": "site-review-tzeQOlgyJc4IFIph203kkdTI1KCvjqjv1tQq6QyYah4",
+      "scope": "This is the full Question 6.2. Question 6.1 concerns maximum nullity. Question 6.3 asks for a multiplicative lower bound on the fort number, and the Cameron et al. predecessor concerns equality of the parameters on all graphs.",
+      "source_statement": "Seyed Ahmad Mojallal, arXiv:2612.08785v1, §6, printed and PDF p. 17, Question 6.2."
+    },
+    "dependencies": "The target and checked affirmative proof import only Mathlib and, for the proof, the exact frozen Target. The fixed TrureTuring bounded-degree endpoint is about Question 6.1.",
+    "domains": "The graph has a finite vertex type with no restriction on its order or degree. The bound and the fractional weights are real. The integral parameters count finite sets and are cast before subtraction.",
+    "nonvacuity": "Corollary 4.6 gives a connected graph G₂,₂ with ft = 1 and Z* = Z = 2. The submitted local construction uses n copies, a common connector and two attached leaves.",
+    "preparer": "site-publication-406e10cea7ac51e4e450abd2addfc06ce432923d",
+    "reviewer": "site-review-tzeQOlgyJc4IFIph203kkdTI1KCvjqjv1tQq6QyYah4",
+    "source_sha256": "13aeb9bc37f643429e3d2fd6fb7fc58a5963491f241b515586a82895ac085add",
+    "target_digest": "3d2d0af8aba24770239f541f160d31c8522b03a49c5017974796e4101810160c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seyed Ahmad Mojallal"
+    ],
+    "locator": "§6, p. 17, Question 6.2. 第 6 节第 17 页，问题 6.2。",
+    "path": "README.md",
+    "prior_credit": "Mojallal posed Question 6.2, proved the connected gap-one example in Corollary 4.6, and proved unboundedness for disjoint unions in Theorem 5.2. The earlier question of Cameron, Hogben, Kenter, Mojallal and Schuerger concerns whether equality of fractional and integral zero forcing implies equality with the fort number.",
+    "revision": "406e10cea7ac51e4e450abd2addfc06ce432923d",
+    "sha256": "13aeb9bc37f643429e3d2fd6fb7fc58a5963491f241b515586a82895ac085add"
+  },
+  "source_digest": "13aeb9bc37f643429e3d2fd6fb7fc58a5963491f241b515586a82895ac085add",
+  "sources": {
+    "README.md": {
+      "sha256": "13aeb9bc37f643429e3d2fd6fb7fc58a5963491f241b515586a82895ac085add"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\nimport Mathlib.Algebra.Order.Archimedean.Real.Basic\nimport Mathlib.Order.Lattice.Nat\nimport Mathlib.Data.Fintype.Basic\n\nopen scoped BigOperators\n\n/-- A nonempty vertex set in which each neighbor of an outside vertex\nhas a second, distinct neighbor of that vertex. -/\ndef mojallal62Fort {V : Type} (G : SimpleGraph V) (F : Finset V) : Prop :=\n  F.Nonempty ∧ ∀ v, v ∉ F → ∀ u ∈ F, G.Adj v u →\n    ∃ w ∈ F, G.Adj v w ∧ w ≠ u\n\n/-- The fort transversal characterization of the zero forcing number. -/\nnoncomputable def mojallal62ZeroForcing {V : Type} (G : SimpleGraph V) : ℕ :=\n  sInf {k | ∃ B : Finset V, B.card = k ∧\n    ∀ F, mojallal62Fort G F → ∃ v ∈ F, v ∈ B}\n\n/-- The largest size of a pairwise disjoint family of forts. -/\nnoncomputable def mojallal62FortNumber {V : Type} (G : SimpleGraph V) : ℕ :=\n  sSup {k | ∃ F : Fin k → Finset V, (∀ i, mojallal62Fort G (F i)) ∧\n    Pairwise (fun i j => Disjoint (F i) (F j))}\n\n/-- The fractional transversal value using all forts, as in equation (2.1). -/\nnoncomputable def mojallal62Fractional {V : Type} [Fintype V] (G : SimpleGraph V) : ℝ :=\n  sInf {t | ∃ w : V → ℝ, (∀ v, 0 ≤ w v) ∧\n    (∀ F, mojallal62Fort G F → 1 ≤ ∑ v ∈ F, w v) ∧ t = ∑ v, w v}\n\n/-- Mojallal, Question 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ L : ℝ, ∃ (V : Type) (finiteV : Fintype V) (G : SimpleGraph V),\n    G.Connected ∧\n    @mojallal62Fractional V finiteV G = (mojallal62ZeroForcing G : ℝ) ∧\n    L < (mojallal62ZeroForcing G : ℝ) - (mojallal62FortNumber G : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "3d2d0af8aba24770239f541f160d31c8522b03a49c5017974796e4101810160c"
+  },
+  "target_id": "proposition"
+}
