@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-001011-7953-MojallalConnectedZeroForcingFortGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite connected simple graph $G$, let $Z(G)$ be its zero forcing number, $\\mathrm{ft}(G)$ its fort number, and $Z^*(G)$ its fractional zero forcing number. Is the gap $Z(G)-\\mathrm{ft}(G)$ unbounded among such graphs with $Z^*(G)=Z(G)$?\n\nEquivalently, for every real $L$, does there exist such a graph $G$ with $Z^*(G)=Z(G)$ and $L<Z(G)-\\mathrm{ft}(G)$?",
+          "title": "Mojallal Question 6.2 on the unbounded zero forcing and fort number gap",
+          "value": "The equality $Z^*(G)=Z(G)$ makes the fractional fort-transversal relaxation exact. The question asks whether $mathrm{ft}(G)$ can still fall arbitrarily far below $Z(G)$ in connected graphs."
+        },
+        "zh": {
+          "statement": "对有限连通简单图 $G$，记 $Z(G)$ 为零强迫数，$\\mathrm{ft}(G)$ 为堡垒数，$Z^*(G)$ 为分数零强迫数。在满足 $Z^*(G)=Z(G)$ 的这类图中，$Z(G)-\\mathrm{ft}(G)$ 是否无界？\n\n等价地，对每个实数 $L$，是否存在这样的图 $G$，使得 $Z^*(G)=Z(G)$ 且 $L<Z(G)-\\mathrm{ft}(G)$？",
+          "title": "Mojallal 问题 6.2：连通图的零强迫数与堡垒数之差是否无界",
+          "value": "等式 $Z^*(G)=Z(G)$ 表明堡垒横截问题的分数松弛取到整数最优值。本题考察在这一等式成立的连通图中，堡垒数 $\\mathrm{ft}(G)$ 能否比 $Z(G)$ 小任意多。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Seyed Ahmad Mojallal"
+        ],
+        "locator": "§6, p. 17, Question 6.2. 第 6 节第 17 页，问题 6.2。",
+        "path": "README.md",
+        "prior_credit": "Mojallal posed Question 6.2, proved the connected gap-one example in Corollary 4.6, and proved unboundedness for disjoint unions in Theorem 5.2. The earlier question of Cameron, Hogben, Kenter, Mojallal and Schuerger concerns whether equality of fractional and integral zero forcing implies equality with the fort number.",
+        "revision": "406e10cea7ac51e4e450abd2addfc06ce432923d",
+        "sha256": "13aeb9bc37f643429e3d2fd6fb7fc58a5963491f241b515586a82895ac085add"
+      },
+      "state": "preparing",
+      "target_digest": "3d2d0af8aba24770239f541f160d31c8522b03a49c5017974796e4101810160c"
+    }
+  }
 }
